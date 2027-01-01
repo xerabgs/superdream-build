@@ -39,10 +39,7 @@ jobs:
                   raise SystemExit(f"{path}: ditemukan {found}")
               file.write_text(text)
 
-          app = "ios/Packages/Emerald/Sources/App.swift"
-          patch("ios/Platform/Host/Player.swift", r"(?m)^ *if #available\(iOS 27\.1, \*\) \{ division = .*\}\n", "")
-          patch(app, r"(?m)^ *if #available\(iOS 27\.1, \*\) \{ hinge = .*\}\n", "")
-          patch(app, r"(?m)^ *if #available\(iOS 27\.1, \*\) \{\n.*UIHingeInteraction.*\n *\}\n", "")
+          for file in Path("ios").rglob("*.swift"): file.write_text(re.sub(r"(?ms)^( *)if #available\(iOS 27\.1, \*\) \{(?:[^\n]*\}|.*?\n\1\})\n", "", file.read_text())); 
           patch("ios/Console/Library/DeckShell.swift", r"(housing\.colors = \[.*\]\.map \{) value in", r"\1 (value: Int) -> CGColor in")
           patch("ios/Console/build.py", r'(--product "\$TARGET_BUILD_DIR/\$WRAPPER_NAME")', r'\1 || echo "warning: isi aplikasi berbeda"')
           PY
