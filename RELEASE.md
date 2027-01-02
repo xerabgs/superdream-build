@@ -18,7 +18,7 @@ The first release of Saiyume, an unofficial Mac version of [superdream](https://
 3. Go to **System Settings → Privacy & Security** and click **Open Anyway**.
 4. Click **+**, choose your own legally obtained ROM and wait for the 3D graphics to download (about 694 MB).
 
-macOS shows the warning because the app is not notarized by Apple. The [README](https://github.com/xerabgs/saiyume#readme) has the controls, cheat guide and steps to build it yourself.
+macOS shows the warning because the app is not notarized by Apple. The [README](https://github.com/xerabgs/saiyume#readme) has the controls and a cheat guide.f.
 
 ## Good to know
 
