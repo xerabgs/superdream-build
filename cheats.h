@@ -34,7 +34,7 @@ bool gameCheatAdd(const char *text) {
     while (n && (line[n - 1] == ' ' || line[n - 1] == '\t')) n--;
     line[n] = 0;
     good = at == end;
-    if (good && n) good = ++lines <= 256 && mCheatAddLine(set, line, 0);
+    if (good && n) good = ++lines <= 4096 && mCheatAddLine(set, line, 0);
     text = end;
     while (*text == '\r' || *text == '\n') text++;
   }
