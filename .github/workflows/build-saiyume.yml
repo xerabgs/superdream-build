@@ -19,6 +19,7 @@ jobs:
           find ios -name '*.swift' -exec perl -0pi -e 's/^( *)if #available\(iOS 27\.1, \*\) \{(?:[^\n]*\}|.*?\n\1\})\n//gms' {} +
           python3 ../mac.py
           python3 ../catalyst.py
+          python3 ../saiyume.py
           sudo xcode-select -s /Applications/Xcode_26.6.app
           curl -fsSLo swift.pkg https://download.swift.org/swift-6.4.4-release/xcode/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-osx.pkg
           pkgutil --check-signature swift.pkg
