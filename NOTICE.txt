@@ -10,14 +10,20 @@ Required Notice: Copyright 2026 Anshu Chimala and the superdream enhancement con
 https://polyformproject.org/licenses/noncommercial/1.0.0
 
 Changes: Mac Catalyst support, keyboard controls, resizable window,
-no alert sound while a key is held, iOS 27.1 fold layout code removed,
+fast forward, save states, cheats, no alert sound while a key is held,
+iOS 27.1 fold layout code removed,
 and a new name, icon and bundle ID.
-Full patches and build recipe: https://github.com/xerabgs/superdream-build
+Full patches and build recipe: https://github.com/xerabgs/saiyume
 
 Includes mGBA 0.10.5 (MPL 2.0), blip_buf (LGPL 2.1), inih (BSD 3-Clause)
 and Draco (Apache 2.0). mGBA source, including blip_buf and inih:
 https://github.com/mgba-emu/mgba/tree/0.10.5
 To change and relink them, edit the source and run the build recipe above.
+
+cheats.json is an index made from the libretro database, which also
+provides the cheat lists that the app downloads. It is licensed under
+CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+https://github.com/libretro/libretro-database
 
 Noncommercial use only. License texts are in this folder.
 Mac build by xerabgs, with patches written by Claude (Anthropic).
