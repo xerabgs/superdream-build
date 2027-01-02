@@ -36,7 +36,7 @@ Tested on one Apple silicon MacBook Air. Other Apple silicon Macs should work bu
 4. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 5. Open Saiyume again and confirm.
 
-macOS shows this warning because the app is not notarized by Apple. If you would rather not trust a download, you can [build it yourself](#build-it-yourself).
+macOS shows this warning because the app is not notarized by Apple.urself](#build-it-yourself).
 
 ## Step 2: Play
 
@@ -85,28 +85,6 @@ You can also type in your own codes with **Add Cheat**. ROM hacks and translatio
 | A cheat breaks the game | Load your state, then turn the cheat off. |
 
 Found a bug? [Open an issue here](https://github.com/xerabgs/saiyume/issues). Please do not report problems with Saiyume to the superdream project.
-
-## Build it yourself
-
-You only need a web browser and a free GitHub account. GitHub's servers do the building.
-
-1. Sign in to GitHub and open this repository.
-2. Click **Fork** (top right), then **Create fork**.
-3. In your fork, click the **Actions** tab, then **I understand my workflows, go ahead and enable them**.
-4. In the left sidebar, click **Build Saiyume**.
-5. Click **Run workflow** (right side), keep the branch on **main**, then click the green **Run workflow** button.
-6. Wait about an hour. A green icon means it is done. If it fails with "The job was not acquired by Runner", GitHub had no free Mac server, so run it again later.
-7. Open the finished run, scroll down to **Artifacts** and click **Saiyume**. Unzip it, then unzip the second ZIP inside.
-
-What each file does:
-
-- `mac.py` and `catalyst.py` adapt superdream for the Mac.
-- `saiyume.py`, `Saiyume.swift`, `OnlineCheats.swift` and `cheats.h` add the features listed above.
-- `cheatlist.py` matches games to their cheat lists.
-- `.github/workflows/build-saiyume.yml` downloads superdream from its official repository, applies the changes and builds the app.
-- `.github/workflows/release.yml` publishes a finished build.
-
-The build is pinned to one superdream commit, `5a0f263`, so new superdream releases are not included automatically.
 
 ## Credits
 
