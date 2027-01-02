@@ -29,3 +29,5 @@ ubah("ios/Tools/core.sh",
      ('--sdk "$sdk" --show-sdk-path', '--sdk iphoneos --show-sdk-path'),
      ("-DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=18.0",
       '-DCMAKE_OSX_ARCHITECTURES= -DCMAKE_OSX_DEPLOYMENT_TARGET= "-DCMAKE_C_FLAGS=-target arm64-apple-ios18.0-macabi -Wno-incompatible-sysroot" -DCMAKE_SYSTEM_PROCESSOR=arm64'))
+for f in ("ios/Platform/Host/Player.swift", "ios/Packages/Emerald/Sources/Audio.swift"): ubah(f, ("import AVFAudio\n", "import AVFAudio\nimport CoreAudio\n"))
+    ubah("ios/Packages/Emerald/Sources/PhoneLog.swift", ("STUDIO_MAC", "targetEnvironment(macCatalyst)"))
