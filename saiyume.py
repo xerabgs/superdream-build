@@ -15,7 +15,7 @@ def ubah(p, *ganti):
     f.write_text(s)
 
 
-shutil.copy(HERE / "Saiyume.swift", "ios/Console/Saiyume.swift")
+for name in ("Saiyume.swift", "OnlineCheats.swift"): shutil.copy(HERE / name, "ios/Console/" + name)
 
 ubah("ios/Platform/Core/GameCore.h",
      ("void gameStep(int buttons);\n",
@@ -31,7 +31,7 @@ ubah("ios/Platform/Core/GameDriver.h",
 
 ubah("ios/Console/build.py",
      ('APP_VERSION = "0.1.0"', 'APP_VERSION = "1.0.0"'),
-     ('            "AppSettings",\n', '            "AppSettings",\n            "Saiyume",\n'))
+     ('            "AppSettings",\n', '            "AppSettings",\n            "Saiyume",\n            "OnlineCheats",\n'))
 # Graphics packs state the superdream version they need, not Saiyume's.
 ubah("ios/Console/PackDownload.swift",
      ('      let app =\n        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0"\n',
