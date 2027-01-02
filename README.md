@@ -44,6 +44,7 @@ The build takes about an hour. You can close the tab while it runs.
 5. Double-click it. If macOS blocks it, click **Done**. Do not click *Move to Trash*.
 6. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 7. Open the app again and confirm.
+8. Once the app works, go back to the run and delete the artifact with the trash icon. In a public fork, anyone signed in to GitHub can download it.
 
 macOS shows this warning because the app is signed locally and not notarized by Apple. Only open a build that you made yourself.
 
