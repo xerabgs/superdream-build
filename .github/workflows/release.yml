@@ -1,0 +1,33 @@
+name: Publish release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, for example 1.0.0
+        required: true
+      run:
+        description: Number in the address of the tested Build Saiyume run
+        required: true
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+      RUN: ${{ inputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          gh run download "$RUN" --name Saiyume
+          unzip -p Saiyume.zip Saiyume/Saiyume.app/Contents/Info.plist > info.plist
+          python3 -c "import plistlib, sys; found = plistlib.load(open('info.plist', 'rb'))['CFBundleShortVersionString']; sys.exit(0 if found == '$VERSION' else 'This build is version ' + found)"
+          mkdir -p Saiyume/Licenses
+          cp NOTICE.txt Saiyume/Licenses/
+          zip Saiyume.zip Saiyume/Licenses/NOTICE.txt
+          unzip -tq Saiyume.zip
+          sha256sum Saiyume.zip
+          gh release create "v$VERSION" Saiyume.zip --target "$GITHUB_SHA" --title "Saiyume $VERSION" --notes-file RELEASE.md
