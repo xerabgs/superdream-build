@@ -1,0 +1,45 @@
+name: Build superdream Mac
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          git init -q src
+          cd src
+          git fetch -q --depth 1 https://github.com/achimala/superdream.git 5a0f263e1a998c8618c9e100c6b8d89aa08a2998
+          git checkout -q FETCH_HEAD
+          perl -pi -e 's/(--product "\$TARGET_BUILD_DIR\/\$WRAPPER_NAME")/$1 || true/' ios/Console/build.py
+          find ios -name '*.swift' -exec perl -0pi -e 's/^( *)if #available\(iOS 27\.1, \*\) \{(?:[^\n]*\}|.*?\n\1\})\n//gms' {} +
+          python3 ../mac.py
+          sudo xcode-select -s /Applications/Xcode_26.6.app
+          curl -fsSLo swift.pkg https://download.swift.org/swift-6.4.4-release/xcode/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-osx.pkg
+          pkgutil --check-signature swift.pkg
+          installer -pkg swift.pkg -target CurrentUserHomeDirectory
+          swiftc=$(ls -d ~/Library/Developer/Toolchains/swift-6.4.4*.xctoolchain)/usr/bin/swiftc
+          command -v xcodegen || brew install xcodegen
+          xcrun --sdk iphoneos metal --version || xcodebuild -downloadComponent MetalToolchain
+          ./setup
+          log=$RUNNER_TEMP/build.log
+          xcodebuild -project ios/superdream.xcodeproj -scheme superdream -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath $RUNNER_TEMP/dd -IDEBuildingContinueBuildingAfterErrors=YES CODE_SIGNING_ALLOWED=NO SWIFT_VERSION=5.0 SWIFT_EXEC="$swiftc" SWIFT_USE_INTEGRATED_DRIVER=NO SWIFT_ENABLE_EXPLICIT_MODULES=NO build > $log 2>&1 || {
+            tail -60 $log
+            grep 'error:' $log | sort -u | head -8 | sed 's/^/::error::/'
+            exit 1
+          }
+          mkdir Payload
+          cp -R $RUNNER_TEMP/dd/Build/Products/Release-iphoneos/superdream.app Payload/
+          echo '<plist version="1.0"><dict><key>get-task-allow</key><true/></dict></plist>' > izin.plist
+          codesign --force --deep --sign - --entitlements izin.plist Payload/superdream.app
+          plutil -p Payload/superdream.app/Info.plist | grep -A3 -E 'Family|TrueScreen'
+          ditto -c -k --keepParent Payload ../superdream-mac.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: superdream-mac
+          path: superdream-mac.ipa
+          if-no-files-found: error
