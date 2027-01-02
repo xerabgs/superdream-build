@@ -1,6 +1,6 @@
 The first release of Saiyume, an unofficial Mac version of [superdream](https://github.com/achimala/superdream) by [Anshu Chimala (@anshuc)](https://x.com/anshuc). Play Pokémon Emerald in 3D on your Mac.
 
-**Download `Saiyume.zip` below.** It needs a Mac with Apple silicon (M1 or later) and macOS 15 or later. Intel Macs are not supported. No ROM is included, so you need your own English Emerald `.gba` file.
+**Download `Saiyume.zip` below.** It needs a Mac with Apple silicon (M1 or later) and macOS 15 or later. Intel Macs are not supported. **No ROM is included.** You need your own legally obtained English Emerald ROM, as a `.gba` file.
 
 ## Added to superdream
 
@@ -16,7 +16,7 @@ The first release of Saiyume, an unofficial Mac version of [superdream](https://
 1. Unzip the file and drag **Saiyume** into **Applications**.
 2. Open it. If macOS blocks it, click **Done**.
 3. Go to **System Settings → Privacy & Security** and click **Open Anyway**.
-4. Click **+**, choose your ROM and wait for the 3D graphics to download (about 694 MB).
+4. Click **+**, choose your own legally obtained ROM and wait for the 3D graphics to download (about 694 MB).
 
 macOS shows the warning because the app is not notarized by Apple. The [README](https://github.com/xerabgs/saiyume#readme) has the controls, cheat guide and steps to build it yourself.
 
