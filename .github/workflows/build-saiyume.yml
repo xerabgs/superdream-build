@@ -44,6 +44,7 @@ jobs:
           plutil -replace CFBundleName -string Saiyume $app/Contents/Info.plist
           cp LICENSE LICENSING.md THIRD_PARTY_NOTICES.md DEPENDENCY_NOTICES.md DEPENDENCY_REBUILD.md LICENSES/* notices/* ../NOTICE.txt Saiyume/Licenses/
           cp -R Saiyume/Licenses $app/Contents/Resources/Licenses
+          python3 ../cheatlist.py "$app/Contents/Resources/cheats.json"
           k=com.apple.security
           echo "<plist version=\"1.0\"><dict><key>$k.app-sandbox</key><true/><key>$k.network.client</key><true/><key>$k.files.user-selected.read-write</key><true/></dict></plist>" > izin.plist
           codesign --force --deep --sign - --entitlements izin.plist $app
