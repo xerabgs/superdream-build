@@ -166,29 +166,39 @@ import UIKit
     return UserDefaults.standard.string(forKey: "current")
   }
   private static func stateFile(_ slot: String) -> URL {
-    Library.directory.appendingPathComponent(slot + "-quick.state")
+    Library.directory.appendingPathComponent(slot + "-quick\(number).state")
   }
   private static var active: SaiyumeHost? {
     guard let host, host.saiyumeRunning, !sheetOpen else { return nil }
     return host
   }
 
+  /// The save state slot that Command-S and Command-L use, from 1 to 9.
+  static var number: Int { min(9, max(1, UserDefaults.standard.integer(forKey: "saiyume.slot"))) }
+  static func choose(_ slot: Int) {
+    UserDefaults.standard.set(slot, forKey: "saiyume.slot")
+    guard let host = active else { return notice("Slot \(number)") }
+    let info = try? FileManager.default.attributesOfItem(atPath: stateFile(host.saiyumeSlot).path)
+    let date = info?[.modificationDate] as? Date
+    let saved = date.map { "saved " + $0.formatted(date: .abbreviated, time: .shortened) }
+    notice("Slot \(number): " + (saved ?? "empty"))
+  }
   static func saveState() {
     guard let host = active else { return notice("Open a game first") }
     do {
       try host.saiyumeSaveState(to: stateFile(host.saiyumeSlot))
-      notice("State saved")
+      notice("Saved to slot \(number)")
     } catch { notice("Couldn’t save the state") }
   }
   static func loadState() {
     guard let host = active else { return notice("Open a game first") }
     let file = stateFile(host.saiyumeSlot)
     guard FileManager.default.fileExists(atPath: file.path) else {
-      return notice("No saved state yet")
+      return notice("Slot \(number) is empty")
     }
     do {
       try host.saiyumeLoadState(from: file)
-      notice("State loaded")
+      notice("Loaded slot \(number)")
     } catch { notice("Couldn’t load the state") }
   }
 
@@ -438,6 +448,11 @@ struct CheatsView: View {
           } label: {
             Label("Add Cheat", systemImage: "plus")
           }
+          NavigationLink {
+            OnlineCheatsView(slot: slot)
+          } label: {
+            Label("Find Cheats Online", systemImage: "magnifyingglass")
+          }
         } footer: {
           Text(
             "GameShark, Action Replay and CodeBreaker codes work. They must match your exact game version. Save a state before you try a new code, because a wrong one can damage your save. Turning a cheat off does not undo what it already changed."
@@ -555,6 +570,7 @@ private struct CheatEditor: View {
 // MARK: - Menu bar
 
 @MainActor public struct SaiyumeCommands: Commands {
+  @AppStorage("saiyume.slot") private var slot = 1
   public init() {}
   public var body: some Commands {
     // There is one emulator, so there is one window.
@@ -562,6 +578,14 @@ private struct CheatEditor: View {
     CommandMenu("Game") {
       Button("Save State") { Saiyume.saveState() }.keyboardShortcut("s", modifiers: .command)
       Button("Load State") { Saiyume.loadState() }.keyboardShortcut("l", modifiers: .command)
+      Menu("State Slot") {
+        ForEach(1..<10, id: \.self) { number in
+          Toggle("Slot \(number)", isOn: Binding(
+            get: { slot == number }, set: { _ in Saiyume.choose(number) })
+          )
+          .keyboardShortcut(KeyEquivalent(Character("\(number)")), modifiers: [.command, .option])
+        }
+      }
       Divider()
       Button("Cheats…") { Saiyume.show(CheatsView(slot: Saiyume.slot, sheet: true)) }
         .keyboardShortcut("k", modifiers: .command)
