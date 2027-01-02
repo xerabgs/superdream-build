@@ -16,12 +16,12 @@ superdream is an emulator by [Anshu Chimala (@anshuc)](https://x.com/anshuc) tha
 
 ## What you need
 
-- A Mac with Apple silicon (M1 or later) and macOS 15 or later
+- A Mac with Apple silicon (M1 or later) and macOS 15 or later. **Intel Macs are not supported.**
 - A free GitHub account
 - Your own English Pokémon Emerald ROM, as an unzipped `.gba` file
 - About 1 GB of free space for the graphics download
 
-Tested on one Apple silicon MacBook Air. Other Macs should work but have not been tested.
+Tested on one Apple silicon MacBook Air. Other Apple silicon Macs should work but have not been tested.
 
 ## Step 1: Build the app
 
