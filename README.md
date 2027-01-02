@@ -36,7 +36,7 @@ Tested on one Apple silicon MacBook Air. Other Apple silicon Macs should work bu
 4. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 5. Open Saiyume again and confirm.
 
-macOS shows this warning because the app is not notarized by Apple.urself](#build-it-yourself).
+macOS shows this warning because the app is not notarized by Apple.
 
 ## Step 2: Play
 
