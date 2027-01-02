@@ -23,7 +23,7 @@ Play Pokémon Emerald in 3D on your Mac. Saiyume is an unofficial Mac version of
 ## What you need
 
 - A Mac with Apple silicon (M1 or later) and macOS 15 or later. **Intel Macs are not supported.**
-- Your own English Pokémon Emerald ROM, as an unzipped `.gba` file
+- Your own legally obtained English Pokémon Emerald ROM, as an unzipped `.gba` file. Saiyume does not provide ROMs or links to them.
 - About 1 GB of free space for the graphics download
 
 Tested on one Apple silicon MacBook Air. Other Apple silicon Macs should work but have not been tested.
@@ -40,7 +40,7 @@ macOS shows this warning because the app is not notarized by Apple. If you would
 
 ## Step 2: Play
 
-1. Click **+** and choose your `.gba` file.
+1. Click **+** and choose the `.gba` file of your own legally obtained ROM.
 2. Keep the window open while the 3D graphics download (about 694 MB).
 3. Click **Play Enhanced** for 3D, or **Play Classic** for the original look.
 
